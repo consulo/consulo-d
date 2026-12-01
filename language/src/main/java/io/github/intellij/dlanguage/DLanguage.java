@@ -10,12 +10,14 @@ import consulo.ui.image.ImageEffects;
  * Port of upstream {@code core.kt}.
  */
 public final class DLanguage extends Language {
+    public static final String ID = "D";
+
     public static final DLanguage INSTANCE = new DLanguage();
 
     public static final String MODULE_TYPE_ID = "DLANGUAGE_MODULE";
 
     private DLanguage() {
-        super("D");
+        super(ID);
     }
 
     @Override

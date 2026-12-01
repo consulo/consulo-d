@@ -1,7 +1,6 @@
 package consulo.d.execution.debugger;
 
 import consulo.annotation.component.ExtensionImpl;
-import consulo.language.Language;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiFileFactory;
@@ -16,8 +15,8 @@ import org.jspecify.annotations.Nullable;
 @ExtensionImpl
 public class DNativeDebuggerLanguageSupport implements NativeDebuggerLanguageSupport {
     @Override
-    public Language getLanguage() {
-        return DLanguage.INSTANCE;
+    public String getLanguageId() {
+        return DLanguage.ID;
     }
 
     @Override
