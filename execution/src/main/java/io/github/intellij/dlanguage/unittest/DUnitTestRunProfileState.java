@@ -13,7 +13,7 @@ import consulo.execution.runner.ProgramRunner;
 import consulo.execution.test.sm.SMTestRunnerConnectionUtil;
 import consulo.execution.test.sm.runner.SMTRunnerConsoleProperties;
 import consulo.execution.test.sm.runner.SMTestLocator;
-import consulo.execution.test.sm.ui.SMTRunnerConsoleView;
+import consulo.execution.test.sm.ui.BaseSMTRunnerConsoleView;
 import consulo.process.ExecutionException;
 import consulo.project.Project;
 import io.github.intellij.dlanguage.DLanguage;
@@ -60,7 +60,7 @@ public class DUnitTestRunProfileState implements RunProfileState {
 
 //        properties.addStackTraceFilter(new ApexStackTraceFilter());
 
-        final SMTRunnerConsoleView consoleView = (SMTRunnerConsoleView) SMTestRunnerConnectionUtil
+        final BaseSMTRunnerConsoleView consoleView = SMTestRunnerConnectionUtil
             .createAndAttachConsole(DLanguage.INSTANCE.getDisplayName().get(), processHandler, properties);
 
         Disposer.register(project, consoleView);
