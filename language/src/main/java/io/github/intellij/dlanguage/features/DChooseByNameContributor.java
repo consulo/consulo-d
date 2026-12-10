@@ -1,7 +1,6 @@
 package io.github.intellij.dlanguage.features;
 
 import consulo.annotation.component.ExtensionImpl;
-import consulo.application.util.function.Processor;
 import consulo.content.scope.SearchScope;
 import consulo.ide.navigation.GotoSymbolContributor;
 import consulo.language.psi.search.FindSymbolParameters;
@@ -14,6 +13,7 @@ import io.github.intellij.dlanguage.stubs.index.DAllNameIndex;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
+import java.util.function.Predicate;
 
 /**
  * The "go to symbol"
@@ -24,15 +24,16 @@ import java.util.Collection;
 @ExtensionImpl
 public class DChooseByNameContributor implements GotoSymbolContributor {
     @Override
-    public void processNames(Processor<String> processor, SearchScope scope, @Nullable IdFilter filter) {
+    public void processNames(Predicate<String> processor, SearchScope scope, @Nullable IdFilter filter) {
         StubIndex.getInstance().processAllKeys(DAllNameIndex.KEY, processor, (ProjectAwareSearchScope) scope, filter);
     }
 
     @Override
-    public void processElementsWithName(String name, Processor<NavigationItem> processor, FindSymbolParameters parameters) {
-        Collection<DNamedElement> classes = StubIndex.getElements(DAllNameIndex.KEY, name, parameters.getProject(), parameters.getSearchScope(), DNamedElement.class);
+    public void processElementsWithName(String name, Predicate<NavigationItem> processor, FindSymbolParameters parameters) {
+        Collection<DNamedElement> classes =
+            StubIndex.getElements(DAllNameIndex.KEY, name, parameters.getProject(), parameters.getSearchScope(), DNamedElement.class);
         for (DNamedElement item : classes) {
-            if (!processor.process(item)) {
+            if (!processor.test(item)) {
                 return;
             }
         }
