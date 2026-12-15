@@ -123,7 +123,7 @@ public class CreateDlangClassAction extends CreateFileFromTemplateAction impleme
         VirtualFile virtualFile = containingFile.getVirtualFile();
         if (virtualFile != null) {
             FileEditorManager.getInstance(inRequestedDirectory.getProject())
-                .openFile(virtualFile, true);
+                .openFileAsync(virtualFile, true);
             String defaultTemplateProperty = getDefaultTemplateProperty();
             if (defaultTemplateProperty != null) {
                 ProjectPropertiesComponent.getInstance(inRequestedDirectory.getProject())

@@ -1,5 +1,10 @@
 package io.github.intellij.dlanguage.structure;
 
+import consulo.annotation.access.RequiredReadAction;
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
 import consulo.fileEditor.structureView.StructureViewTreeElement;
 import consulo.fileEditor.structureView.tree.TreeElement;
 import consulo.language.psi.PsiElement;
@@ -237,20 +242,14 @@ public class DStructureViewElement implements StructureViewTreeElement {
     }
 
     @Override
-    public void navigate(boolean requestFocus) {
-        if (myElement instanceof Navigatable navigatable) {
-            navigatable.navigate(requestFocus);
-        }
+    public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+        return myElement instanceof Navigatable navigatable ? navigatable.navigateAsync() : Navigatable.noNavigation();
     }
 
     @Override
-    public boolean canNavigate() {
-        return myElement instanceof Navigatable navigatable && navigatable.canNavigate();
-    }
-
-    @Override
-    public boolean canNavigateToSource() {
-        return myElement instanceof Navigatable navigatable && navigatable.canNavigateToSource();
+    @RequiredReadAction
+    public NavigateOptions calcNavigateOptions() {
+        return myElement instanceof Navigatable navigatable ? navigatable.calcNavigateOptions() : NavigateOptions.NONE;
     }
 
     private List<PsiElement> findChildrenNodes(@Nullable PsiElement psi) {

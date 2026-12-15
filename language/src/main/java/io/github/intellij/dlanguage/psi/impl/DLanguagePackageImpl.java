@@ -1,5 +1,10 @@
 package io.github.intellij.dlanguage.psi.impl;
 
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
+import consulo.navigation.Navigatable;
 import consulo.application.util.Queryable;
 import consulo.document.util.TextRange;
 import consulo.language.Language;
@@ -199,21 +204,25 @@ public class DLanguagePackageImpl extends PsiElementBase implements DLanguagePac
     }
 
     @Override
-    public void navigate(boolean requestFocus) {
+    public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
         // todo: DirectoryIndex is now obsolete so this code needs replacing.
-        // also, should only run if canNavigate() returns true
         // (IntelliJ's PsiDirectoryFactory has no Consulo counterpart, PsiManager#findDirectory is used instead)
-        Set<PsiDirectory> directories = new LinkedHashSet<>();
-        for (VirtualFile file : DirectoryIndex.getInstance(getProject()).getDirectoriesByPackageName(myQualifiedName, true)) {
-            PsiDirectory directory = PsiManager.getInstance(getProject()).findDirectory(file);
-            if (directory != null) {
-                directories.add(directory);
+        return Navigatable.navigationTo(request -> {
+            Set<PsiDirectory> directories = new LinkedHashSet<>();
+            for (VirtualFile file : DirectoryIndex.getInstance(getProject()).getDirectoriesByPackageName(myQualifiedName, true)) {
+                PsiDirectory directory = PsiManager.getInstance(getProject()).findDirectory(file);
+                if (directory != null) {
+                    directories.add(directory);
+                }
             }
-        }
-        if (directories.size() != 1) {
-            return;
-        }
-        PsiNavigationSupport.getInstance().navigateToDirectory(directories.iterator().next(), requestFocus);
+            // the directory shows itself in the project view
+            return directories.size() == 1 ? directories.iterator().next() : null;
+        });
+    }
+
+    @Override
+    public NavigateOptions calcNavigateOptions() {
+        return isValid() ? NavigateOptions.NAVIGATE : NavigateOptions.NONE;
     }
 
     @Override
@@ -345,16 +354,6 @@ public class DLanguagePackageImpl extends PsiElementBase implements DLanguagePac
     @Override
     public boolean isValid() {
         return !getProject().isDisposed();
-    }
-
-    @Override
-    public boolean canNavigate() {
-        return isValid();
-    }
-
-    @Override
-    public boolean canNavigateToSource() {
-        return false;
     }
 
     @Override

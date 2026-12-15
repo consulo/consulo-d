@@ -1,5 +1,10 @@
 package io.github.intellij.dlanguage.psi.impl;
 
+import consulo.annotation.access.RequiredReadAction;
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
 import consulo.application.util.Queryable;
 import consulo.document.util.TextRange;
 import consulo.language.Language;
@@ -156,8 +161,14 @@ public class DLanguageModuleImpl extends PsiElementBase implements DLanguageModu
     }
 
     @Override
-    public void navigate(boolean requestFocus) {
-        myFile.navigate(requestFocus);
+    public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+        return myFile.navigateAsync();
+    }
+
+    @Override
+    @RequiredReadAction
+    public NavigateOptions calcNavigateOptions() {
+        return isValid() ? NavigateOptions.NAVIGATE : NavigateOptions.NONE;
     }
 
     @Override
@@ -281,16 +292,6 @@ public class DLanguageModuleImpl extends PsiElementBase implements DLanguageModu
     @Override
     public boolean isValid() {
         return myFile.isValid();
-    }
-
-    @Override
-    public boolean canNavigate() {
-        return isValid();
-    }
-
-    @Override
-    public boolean canNavigateToSource() {
-        return false;
     }
 
     @Override
