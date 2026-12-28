@@ -7,6 +7,7 @@ import consulo.language.psi.PsiElement;
 import consulo.ui.image.Image;
 import io.github.intellij.dlanguage.DLanguage;
 import io.github.intellij.dlanguage.psi.DLanguageTemplateMixinDeclaration;
+import io.github.intellij.dlanguage.psi.DlangPsiFile;
 import io.github.intellij.dlanguage.psi.interfaces.UserDefinedType;
 import io.github.intellij.dlanguage.psi.named.DLanguageFunctionDeclaration;
 import io.github.intellij.dlanguage.psi.named.DLanguageTemplateDeclaration;
@@ -53,6 +54,7 @@ public class DLanguageStructureAwareNavbar extends StructureAwareNavBarModelExte
         if (parent != null) {
             return parent;
         }
-        return psiElement.getContainingFile();
+        // the elements of all languages are asked for
+        return psiElement.getContainingFile() instanceof DlangPsiFile file ? file : null;
     }
 }
