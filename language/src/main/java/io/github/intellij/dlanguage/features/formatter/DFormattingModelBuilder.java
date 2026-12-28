@@ -83,9 +83,8 @@ public class DFormattingModelBuilder implements FormattingModelBuilder {
     public FormattingModel createModel(FormattingContext formattingContext) {
         PsiElement element = formattingContext.getPsiElement();
         CodeStyleSettings settings = formattingContext.getCodeStyleSettings();
-        DCodeStyleSettings dSettings = settings.getCustomSettings(DCodeStyleSettings.class);
 
-        DFormattingBlock block = new DFormattingBlock(element.getNode(), AlignmentStrategy.getNullStrategy(), Indent.getNoneIndent(), null, createSpacingBuilder(settings, dSettings));
+        DFormattingBlock block = new DFormattingBlock(element.getNode(), AlignmentStrategy.getNullStrategy(), Indent.getNoneIndent(), null, createSpacingBuilder(settings));
         return FormattingModelProvider.createFormattingModelForPsiFile(Objects.requireNonNull(element.getContainingFile()), block, settings);
     }
 

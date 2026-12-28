@@ -11,7 +11,6 @@ module consulo.d.language {
     requires consulo.language.impl;
     requires consulo.language.editor.api;
     requires consulo.language.code.style.api;
-    requires consulo.language.code.style.ui.api;
     requires consulo.execution.api;
     requires consulo.process.api;
     requires consulo.module.content.api;
@@ -39,7 +38,6 @@ module consulo.d.language {
     exports io.github.intellij.dlanguage.features.documentation.psi.impl;
     exports io.github.intellij.dlanguage.features.formatter;
     exports io.github.intellij.dlanguage.features.formatter.impl;
-    exports io.github.intellij.dlanguage.features.formatter.settings;
     exports io.github.intellij.dlanguage.folding;
     exports io.github.intellij.dlanguage.highlighting;
     exports io.github.intellij.dlanguage.highlighting.annotation;
@@ -86,5 +84,4 @@ module consulo.d.language {
     exports io.github.intellij.dlanguage.utils;
 
     opens io.github.intellij.dlanguage.folding.impl to consulo.util.xml.serializer;
-    opens io.github.intellij.dlanguage.features.formatter to consulo.language.code.style.ui.api, consulo.util.xml.serializer;
 }

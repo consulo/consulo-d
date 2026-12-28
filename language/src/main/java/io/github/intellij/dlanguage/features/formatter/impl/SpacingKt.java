@@ -3,7 +3,7 @@ package io.github.intellij.dlanguage.features.formatter.impl;
 import consulo.language.codeStyle.CodeStyleSettings;
 import consulo.language.codeStyle.SpacingBuilder;
 import io.github.intellij.dlanguage.DLanguage;
-import io.github.intellij.dlanguage.features.formatter.DCodeStyleSettings;
+import io.github.intellij.dlanguage.features.formatter.DCodeStyle;
 
 import static io.github.intellij.dlanguage.psi.DlangTypes.ARGUMENT_LIST;
 import static io.github.intellij.dlanguage.psi.DlangTypes.CASE_STATEMENT;
@@ -35,9 +35,10 @@ public final class SpacingKt {
     private SpacingKt() {
     }
 
-    public static SpacingBuilder createSpacingBuilder(CodeStyleSettings settings, DCodeStyleSettings dSettings) {
+    public static SpacingBuilder createSpacingBuilder(CodeStyleSettings settings) {
+        boolean spaceBeforeImportBindsColon = settings.getValues(DLanguage.INSTANCE).get(DCodeStyle.SPACE_BEFORE_IMPORT_BINDS_COLON);
         return new SpacingBuilder(settings, DLanguage.INSTANCE)
-            .between(SINGLE_IMPORT, IMPORT_BINDINGS).spaceIf(dSettings.SPACE_BEFORE_IMPORT_BINDS_COLON) // import std.stdio : stderr, writeln;
+            .between(SINGLE_IMPORT, IMPORT_BINDINGS).spaceIf(spaceBeforeImportBindsColon) // import std.stdio : stderr, writeln;
             .afterInside(OP_COLON, IMPORT_BINDINGS).spaces(1) // import std.stdio : stderr, writeln;
             .between(KW_CASE, ARGUMENT_LIST).spaces(1)
             .between(ARGUMENT_LIST, CASE_STATEMENT).spacing(0, 0, 0, false, 0)

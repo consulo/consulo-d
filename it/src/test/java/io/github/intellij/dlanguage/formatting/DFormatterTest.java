@@ -15,7 +15,6 @@ import consulo.project.Project;
 import consulo.undoRedo.CommandProcessor;
 import consulo.util.lang.StringUtil;
 import io.github.intellij.dlanguage.DlangFileType;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -31,9 +30,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * file of the headless project, reformatted in a write command (on the UI thread, as document changes must be) and
  * compared with the text after, as {@code FormatterTestCase.checkDocument} does.
  */
-@Disabled("consulo-it cannot format: CodeStyleInternalHelper (implemented in ide-impl) is not bound, and HeadlessCommandProcessor "
-    + "overrides neither getCurrentCommandNameValue() nor getCurrentCommandName(), which call each other, while every formatter run "
-    + "asks for it (FormatterUtil.isFormatterCalledExplicitly): StackOverflowError")
 @ExtendWith(HeadlessProjectExtension.class)
 public class DFormatterTest {
     private String getBasePath() {

@@ -213,6 +213,5 @@ methods keep upstream's names (`testkeyword_abstract`) so a test maps to its dat
   parser trees show doc comments parsed as DDoc; upstream's `ParsingTestCase` registers only the definition under test
   and shows a `DOC_DATA` leaf. The expectations with doc comments (`documentation_attached_declaration`, `expression`,
   `unittests`) carry the DDoc trees.
-* `consulo-it` cannot run the formatter (`CodeStyleInternalHelper` is not bound, and `HeadlessCommandProcessor` recurses
-  on the current command name), so `DFormatterTest` is ported but disabled. Its headless editor cannot move the caret:
-  tests pass offsets to the platform code instead (`DDocumentationProviderTest`).
+* The headless editor of `consulo-it` cannot move the caret: tests pass offsets to the platform code instead
+  (`DDocumentationProviderTest`).

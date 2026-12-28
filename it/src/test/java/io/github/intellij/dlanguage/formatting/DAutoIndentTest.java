@@ -35,8 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * {@code trimIndent()} makes of its raw strings.
  */
 @Disabled("consulo-it cannot press Enter: the Enter handler (EnterHandler, with the EditorActionManager that holds it) lives"
-    + " in ide-impl, which consulo-it does not bind, and the indent comes from the formatter, which consulo-it cannot run"
-    + " (see DFormatterTest)")
+    + " in ide-impl, which consulo-it does not bind")
 @ExtendWith(HeadlessProjectExtension.class)
 public class DAutoIndentTest {
 
