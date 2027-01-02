@@ -7,7 +7,7 @@ import consulo.application.internal.TransferredWriteActionService;
 import consulo.document.Document;
 import consulo.it.CodeInsightTestFixture;
 import consulo.it.HeadlessProjectExtension;
-import consulo.language.editor.intention.IntentionAction;
+import consulo.it.HighlightFix;
 import consulo.language.editor.rawHighlight.HighlightInfo;
 import consulo.language.psi.PsiDocumentManager;
 import consulo.language.psi.PsiFile;
@@ -62,23 +62,23 @@ public abstract class DQuickFixTestBase {
         PsiFile file = fixture.configureByText("before" + fileSuffix, before);
         int caret = fixture.getExpectedHighlightingData().getCaretOffset();
 
-        List<IntentionAction> actions = new ArrayList<>();
+        List<HighlightFix> fixes = new ArrayList<>();
         for (HighlightInfo info : fixture.doHighlighting()) {
-            info.forEachQuickFix((action, range) -> {
-                if (range.getStartOffset() <= caret && caret <= range.getEndOffset()
-                    && actionText.equals(ReadAction.compute(() -> action.getText().get()))) {
-                    actions.add(action);
+            for (HighlightFix fix : fixture.getFixes(info)) {
+                if (fix.getRange().getStartOffset() <= caret && caret <= fix.getRange().getEndOffset()
+                    && actionText.equals(ReadAction.compute(() -> fix.getText().get()))) {
+                    fixes.add(fix);
                 }
-            });
+            }
         }
 
         if (!available) {
-            assertTrue(actions.isEmpty(), "\"" + actionText + "\" is not expected at the caret");
+            assertTrue(fixes.isEmpty(), "\"" + actionText + "\" is not expected at the caret");
             return;
         }
-        assertEquals(1, actions.size(), "\"" + actionText + "\" is expected once at the caret, found " + actions);
+        assertEquals(1, fixes.size(), "\"" + actionText + "\" is expected once at the caret, found " + fixes);
 
-        IntentionAction action = actions.get(0);
+        HighlightFix fix = fixes.get(0);
         Document document = fixture.getDocument();
         // write authority taken off the UI thread, the change itself made on it (document listeners assert that)
         WriteAction.run(() -> Application.get().getInstance(TransferredWriteActionService.class).runOnEdtWithTransferredWriteActionAndWait(
@@ -86,7 +86,7 @@ public abstract class DQuickFixTestBase {
                 .project(fixture.getProject())
                 .document(document)
                 .run(() -> {
-                    action.invoke(fixture.getProject(), null, file);
+                    fix.apply();
                     PsiDocumentManager.getInstance(fixture.getProject()).doPostponedOperationsAndUnblockDocument(document);
                 })
         ));
